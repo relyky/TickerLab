@@ -8,7 +8,7 @@ col1, col2 = st.columns([4, 1])
 with col1:
     symbol_input = st.text_input("Ticker", placeholder="e.g. AAPL, 2330.TW", label_visibility="collapsed")
 with col2:
-    submit = st.button("Submit", use_container_width=True)
+    submit = st.button("Submit", width="stretch")
 
 if submit and symbol_input:
     st.session_state["symbol"] = symbol_input.strip().upper()
@@ -77,4 +77,4 @@ if "symbol" in st.session_state and st.session_state["symbol"]:
             labels={"Close": f"收盤價 ({currency})", "Date": "日期"},
         )
         fig.update_traces(line_color="#1f77b4")
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, width="stretch")
